@@ -14,7 +14,7 @@ SFEN/USI の共通ロジックを提供する。**ビルド不要の素の ESM J
 | `sfen.js` | SFEN の駒文字マッピング・盤面 `parseBoard`/`formatBoard`/`toGrid`・持駒 `parseHands`/`formatHands` |
 | `usi.js` | USI マス座標 `formatSquare`/`parseSquare`・手表記 `parseMove`/`formatMove` |
 | `position.js` | 手適用エンジン `applyUsiMove`/`resolvePosition`(position コマンド → moves 適用後の現在局面。捕獲・成り・打ちを反映。合法手生成はしない) |
-| `csa.js` | CSA ⇔ USI 変換 `usiToCsa`/`csaToUsi`(盤参照。KI2/漢字→USI は要 engine で未実装) |
+| `csa.js` | CSA ⇔ USI 変換 `usiToCsa`/`csaToUsi`(盤参照。KI2/漢字→USI は JS 側に無い。Go の `core/kifu` の `DecodeKI2` にある) |
 | `kifu.js` | KIF 変換(`formatKifuLine`/`stripMoveModifiers`/`terminalMarker`・読売竜王戦 `buildYomiuriHirateKifu`)。Go 側の対応実装は `github.com/ShinteLab/core/kifu`(そちらがヘッダ付きドキュメント組み立ても持つ)。指し手行の書式は両者で揃えること |
 | `font.js` | 既定の駒フォント(Noto Serif JP ベース)を base64 data URL 化したもの(自動生成)と `ensureShogiFont()` |
 | `font-gothic.js` | 別の元フォントで焼いた駒フォント(Noto Sans JP)。**import した画面だけが読み込む**(下記) |
@@ -113,7 +113,7 @@ shogi-board { --shogi-font: "ShogiSFEN Gothic"; }
 - ⚠️ **`assets.go` の `//go:embed *.js` はこれらも拾う。** Go サーバから配信する側は
   バイナリが増える。要らなければ embed の対象を絞ること
 - 玉・左馬（下記）は**どのフォントでも効く**。同じ生成ツールで焼いているので
-  `ss01` / `ss02` は 3 つとも入っている
+  `ss01` / `ss02` は 2 つとも入っている
 
 ### 駒の字の色と濃さを変える
 
@@ -221,7 +221,7 @@ npx --yes serve core/web    # もしくは任意の静的サーバ
 `font.js` の `ensureShogiFont()` が `FontFace` API で文書側に登録するので、
 Web Component 側は `connectedCallback` でこれを呼ぶだけでよい。
 
-`shogi_font.go` でフォントを作り直したら、`core/` で 3 つとも焼き直して
+`shogifont/shogifont.go` でフォントを作り直したら、`core/` で 2 つとも焼き直して
 `node web/gen-fonts.mjs` を通す:
 
 ```powershell
@@ -285,6 +285,6 @@ SIL Open Font License, Version 1.1  —  http://scripts.sil.org/OFL
 ## 今後
 
 - kicho の変換部は `kifu.js` として抽出済み(読売竜王戦ペイロード → KIF)。CSA ⇔ USI は
-  `csa.js` に実装済み。**KI2 / 漢字表記 → USI は合法手生成(曖昧性解決)が必要で未実装**
-  (この将棋ロジックは Go の engine 側にある。必要なら engine 経由で解決する)。
+  `csa.js` に実装済み。**KI2 / 漢字表記 → USI は JS 側では未実装**
+  (盤を進めながら駒を割り出す必要がある。Go 側は `core/kifu` の `KI2Decoder` / `DecodeKI2` にある)。
 - 対局状態の表示コンポーネントを追加する（持ち駒は `<shogi-hand>` として追加済み）。
