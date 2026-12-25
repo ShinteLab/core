@@ -37,3 +37,10 @@ go run . {inputfont} [output.ttf]
 （`github.com/ShinteLab/core/shogifont`）で、ルートはその薄い CLI。
 ライブラリとして呼べば端末に入っているフォントからその場で焼ける
 （ikkyoku の「駒の字」設定がそれ）。
+
+## ライセンス
+
+[MIT License](LICENSE)
+
+ただし `web/font.js` と `web/font-gothic.js` に埋め込んだ駒フォントは Noto Serif JP / Noto Sans JP の派生物で、
+MIT ではなく SIL Open Font License 1.1 です（全文と権利表記は [web/OFL.txt](web/OFL.txt)）。

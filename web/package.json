@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "shinte 共有フロントエンド: 将棋盤表示 Web Component (<shogi-board>) と SFEN/USI 共通ロジック",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT AND OFL-1.1",
   "private": true,
   "main": "index.js",
   "module": "index.js",

@@ -246,6 +246,8 @@ node web\gen-fonts.mjs
 
 ### ライセンス表記
 
+コードは MIT（[LICENSE](../LICENSE)）、埋め込んだ駒フォント（`font.js` / `font-gothic.js`）は SIL OFL 1.1。
+
 生成フォントは元フォントの字形をそのまま持つ**派生物**なので、`name` テーブルの
 copyright(0) / trademark(7) / license(13) / licenseURL(14) を**引き継いである**
 （`description(10)` に何から作ったかも書く）。
