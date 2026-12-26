@@ -12,12 +12,12 @@ func sampleKI2Doc() KI2Document {
 	return KI2Document{
 		Document: Document{
 			Handicap:  HirateHandicap,
-			Event:     "王将戦 挑決L",
-			StartedAt: time.Date(2026, 11, 6, 10, 0, 0, 0, jst),
-			Black:     "永瀬拓矢",
-			White:     "伊藤匠",
+			Event:     "架空戦 挑決L",
+			StartedAt: time.Date(2031, 11, 6, 10, 0, 0, 0, jst),
+			Black:     "甲野一郎",
+			White:     "乙川二郎",
 			TimeLimit: 4 * time.Hour,
-			Comment:   "ふわりと将棋から",
+			Comment:   "架空の中継から",
 		},
 		Moves: []KI2Move{
 			{Text: "▲２六歩"},
@@ -35,13 +35,13 @@ func sampleKI2Doc() KI2Document {
 
 func TestKI2DocumentString(t *testing.T) {
 	got := sampleKI2Doc().String()
-	want := `開始日時：2026/11/06 10:00:00
-棋戦：王将戦 挑決L
+	want := `開始日時：2031/11/06 10:00:00
+棋戦：架空戦 挑決L
 手合割：平手
-先手：永瀬拓矢
-後手：伊藤匠
+先手：甲野一郎
+後手：乙川二郎
 持ち時間：各4時間
-*ふわりと将棋から
+*架空の中継から
 ▲２六歩
 △８四歩
 *居飛車
@@ -155,7 +155,7 @@ func TestKI2DocumentKIF(t *testing.T) {
 		t.Fatalf("手数 = %d, EndMark = %q", len(doc.Moves), doc.EndMark())
 	}
 	kif := doc.String()
-	for _, line := range []string{"棋戦：王将戦 挑決L", "*ふわりと将棋から", "2 ８四歩(83)", "*居飛車", "6 同　歩(23)", "8 ２三歩打(00)", "9 投了"} {
+	for _, line := range []string{"棋戦：架空戦 挑決L", "*架空の中継から", "2 ８四歩(83)", "*居飛車", "6 同　歩(23)", "8 ２三歩打(00)", "9 投了"} {
 		if !strings.Contains(kif, line) {
 			t.Errorf("KIF に %q が無い:\n%s", line, kif)
 		}

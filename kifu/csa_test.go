@@ -39,16 +39,16 @@ func TestDecodeCSAPromotion(t *testing.T) {
 	}
 }
 
-// 実戦（伊藤匠 vs 郷田真隆, 王将戦挑決リーグ 2026-09-25。将棋DB2）の角交換。
+// 角交換（この確認のために作った手順）。
 // 後手の "-2277UM" は成り、先手の "+8877GI" はただの取り返し。
 func TestDecodeCSAKakugawari(t *testing.T) {
-	moves := strings.Fields("+2726FU -8384FU +2625FU -8485FU +7776FU -4132KI +8877KA -3334FU +7988GI -2277UM +8877GI -3122GI")
+	moves := strings.Fields("+7776FU -3334FU +8877KA -1314FU +7988GI -2277UM +8877GI -9394FU")
 	got, _, err := DecodeCSA(hirate, moves)
 	if err != nil {
 		t.Fatalf("DecodeCSA: %v", err)
 	}
-	if got[9] != "2b7g+" || got[10] != "8h7g" {
-		t.Errorf("10,11手目 = %q, %q, want \"2b7g+\", \"8h7g\"", got[9], got[10])
+	if got[5] != "2b7g+" || got[6] != "8h7g" {
+		t.Errorf("6,7手目 = %q, %q, want \"2b7g+\", \"8h7g\"", got[5], got[6])
 	}
 
 	// 日本語表記まで通す（kicho はこの経路で KIF を作る）。
@@ -61,8 +61,8 @@ func TestDecodeCSAKakugawari(t *testing.T) {
 		names[i] = m.Text
 	}
 	want := []string{
-		"▲２六歩", "△８四歩", "▲２五歩", "△８五歩", "▲７六歩", "△３二金",
-		"▲７七角", "△３四歩", "▲８八銀", "△７七角成", "▲同　銀", "△２二銀",
+		"▲７六歩", "△３四歩", "▲７七角", "△１四歩",
+		"▲８八銀", "△７七角成", "▲同　銀", "△９四歩",
 	}
 	if !reflect.DeepEqual(names, want) {
 		t.Errorf("FormatMoves =\n%v\nwant\n%v", names, want)
@@ -146,20 +146,22 @@ func TestDecodeCSAInvalid(t *testing.T) {
 	}
 }
 
-// 実戦 1 局（145 手 + %TORYO）を最後まで読めること。
+// 1 局（145 手 + %TORYO）を最後まで読めること。
+//
+// 手順は乱数で選んだ合法手（架空の対局）。両者の成り・持ち駒の打ち・成駒の移動・「同」・「打」・「直」が入るものを選んである。
+// ⚠️ **実際の対局の棋譜をテストに置かないこと**（再配布になる）。
 func TestDecodeCSAFullGame(t *testing.T) {
-	moves := strings.Fields(`+2726FU -8384FU +2625FU -8485FU +7776FU -4132KI +8877KA -3334FU +7988GI -2277UM
-+8877GI -3122GI +6978KI -2233GI +3938GI -7162GI +4746FU -6364FU +3736FU -5142OU +2937KE -7374FU +3847GI
--6263GI +1716FU -9394FU +9796FU -1314FU +4948KI -8173KE +5968OU -6162KI +4756GI -6465FU +2829HI -8281HI
-+6766FU -6566FU +7766GI -6354GI +6858OU -8586FU +8786FU -8186HI +5645GI -5463GI +0064FU -6352GI +0087FU
--8681HI +4556GI -4231OU +8977KE -5354FU +7765KE -0044KA +0088KA -1415FU +3745KE -3342GI +6573NK -6273KI
-+0026KE -0022KE +1615FU -7364KI +1514FU -0012FU +8897KA -6463KI +6665GI -8161HI +0064FU -6373KI +5847OU
--9495FU +9695FU -0096FU +9786KA -0085FU +8668KA -5455FU +5667GI -7364KI +6564GI -6164HI +6877KA -7475FU
-+7675FU -0076FU +6776GI -0028GI +2928HI -6469RY +4837KI -6919RY +2868HI -0061KY +0063FU -5263GI +0064FU
--6352GI +0054KI -5556FU +5444KI -4344FU +7744KA -4243GI +4471UM -0077FU +0053KA -5253GI +4553NK -5657TO
-+4757OU -1959RY +0058FU -0039KA +5756OU -0052FU +5343NK -3243KI +0054GI -5968RY +0032GI -3132OU +5443NG
--3243OU +0044KI -4332OU +0043GI -3231OU +7868KI -0066HI +5645OU -0033KE +4433KI -2133KE +4544OU -0041GI
-+0051HI -6664HI +4433OU -3966UM +0044KE %TORYO`)
+	moves := strings.Fields(`+1918KY -6162KI +7776FU -8384FU +5948OU -6252KI +7968GI -5354FU +6879GI -8283HI +8833UM -2233KA +8977KE -3377KA
++7978GI -7786UM +6766FU -8676UM +7889GI -0035FU +3736FU -3536FU +4746FU -3132GI +6958KI -3637TO +4837OU -0047KE
++3748OU -4739NK +4859OU -0078KA +4939KI -0036GI +0037FU -3637NG +2937KE -7845UM +0031GI -7658UM +2858HI -0044KI
++3142NG -4142KI +8786FU -4589UM +3948KI -2324FU +5968OU -2133KE +0079KA -4241KI +8685FU -8945UM +8584FU -4578UM
++6878OU -7182GI +4849KI -4434KI +8483TO -0068GI +0056KA -6857GI +6665FU -4344FU +5634KA -5758NG +7887OU -0053GI
++8798OU -5849NG +9889OU -0067HI +0042KI -5342GI +3452UM -4152KI +0075KE -6797RY +7563NK -9799RY +8999OU -0045KY
++8382TO -0015KI +0039GI -0012KA +6352NK -5152OU +6564FU -0062FU +6463FU -4939NG +0058KI -0022GI +7988KA -3243GI
++3725KE -2425FU +6362TO -5262OU +8291TO -5455FU +5848KI -0078KI +0035FU -0072KE +0029KY -0064FU +0067KI -7888KI
++9988OU -0071KE +8887OU -2223GI +4838KI -4251GI +9181TO -4546KY +6777KI -4649NY +0042HI -6263OU +8786OU -1526KI
++7766KI -2332GI +4232RY -0077KA +8675OU -1278UM +3243RY -6362OU +4373RY -6261OU +0098FU -7788UM +0019HI -7887UM
++6667KI -2636KI +0085KI -3635KI +0076KE %TORYO`)
 	got, end, err := DecodeCSA(hirate, moves)
 	if err != nil {
 		t.Fatalf("DecodeCSA: %v (%d手まで)", err, len(got))
@@ -176,7 +178,7 @@ func TestDecodeCSAFullGame(t *testing.T) {
 			t.Errorf("%d手目 %q を日本語表記にできません", i+1, m.USI)
 		}
 	}
-	if last := texts[144].Text; last != "▲４四桂打" {
-		t.Errorf("145手目 = %q, want \"▲４四桂打\"", last)
+	if last := texts[144].Text; last != "▲７六桂打" {
+		t.Errorf("145手目 = %q, want \"▲７六桂打\"", last)
 	}
 }
