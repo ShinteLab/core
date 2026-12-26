@@ -7,12 +7,12 @@ import (
 )
 
 const sampleKIF = `# ---- Kifu for Windows ----
-開始日時：2024/10/19 09:00:00
-棋戦：第37期竜王戦七番勝負第２局
-場所：福井県あわら市
+開始日時：2031/10/19 09:00:00
+棋戦：第99期架空戦七番勝負第２局
+場所：架空県架空市
 手合割：平手
-先手：佐々木勇気八段
-後手：藤井聡太竜王
+先手：甲野一郎八段
+後手：乙川二郎名人
 持ち時間：各8時間
 秒読み：60秒
 手数----指手---------消費時間--
@@ -32,16 +32,16 @@ func TestParseHeaders(t *testing.T) {
 		t.Fatalf("Parse: %v", err)
 	}
 
-	if d.Event != "第37期竜王戦七番勝負第２局" {
+	if d.Event != "第99期架空戦七番勝負第２局" {
 		t.Errorf("Event = %q", d.Event)
 	}
-	if d.Place != "福井県あわら市" {
+	if d.Place != "架空県架空市" {
 		t.Errorf("Place = %q", d.Place)
 	}
 	if d.Handicap != "平手" {
 		t.Errorf("Handicap = %q", d.Handicap)
 	}
-	if d.Black != "佐々木勇気八段" || d.White != "藤井聡太竜王" {
+	if d.Black != "甲野一郎八段" || d.White != "乙川二郎名人" {
 		t.Errorf("Black=%q White=%q", d.Black, d.White)
 	}
 	if d.TimeLimit != 8*time.Hour {
@@ -51,7 +51,7 @@ func TestParseHeaders(t *testing.T) {
 		t.Errorf("Countdown = %v", d.Countdown)
 	}
 
-	want := time.Date(2024, 10, 19, 9, 0, 0, 0, jst)
+	want := time.Date(2031, 10, 19, 9, 0, 0, 0, jst)
 	if !d.StartedAt.Equal(want) {
 		t.Errorf("StartedAt = %v, want %v", d.StartedAt, want)
 	}
@@ -117,7 +117,7 @@ func TestParseRoundTrip(t *testing.T) {
 	orig := Document{
 		Event:     "テスト棋戦",
 		Place:     "テスト会館",
-		StartedAt: time.Date(2024, 10, 19, 9, 0, 0, 0, jst),
+		StartedAt: time.Date(2031, 10, 19, 9, 0, 0, 0, jst),
 		Handicap:  "平手",
 		Black:     "先手 太郎",
 		White:     "後手 次郎",
@@ -265,11 +265,11 @@ func TestParseNonKifuIsEmpty(t *testing.T) {
 // 対局前の中継棋譜。ヘッダだけで指し手が無くてもエラーにしない。
 func TestParseHeaderOnly(t *testing.T) {
 	src := `# --- Kifu for Windows Pro V7.21 棋譜ファイル ---
-開始日時：2026/08/18 09:00
-棋戦：第67期王位戦七番勝負第４局
+開始日時：2031/08/18 09:00
+棋戦：第98期架空戦七番勝負第４局
 手合割：平手
-先手：伊藤匠二冠
-後手：藤井聡太王位
+先手：甲野一郎二冠
+後手：乙川二郎名人
 手数----指手---------消費時間--
 *対局前のコメント
 `
@@ -283,7 +283,7 @@ func TestParseHeaderOnly(t *testing.T) {
 	if d.Empty() {
 		t.Error("Empty() = true, want false (ヘッダは読めている)")
 	}
-	if d.Black != "伊藤匠二冠" || d.White != "藤井聡太王位" {
+	if d.Black != "甲野一郎二冠" || d.White != "乙川二郎名人" {
 		t.Errorf("Black=%q White=%q", d.Black, d.White)
 	}
 	if d.EndMark() != "" {

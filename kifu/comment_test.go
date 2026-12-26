@@ -12,7 +12,7 @@ import (
 // 列ヘッダと初手の間に来る。
 func TestDocumentStringComments(t *testing.T) {
 	d := Document{
-		Comment: "振り駒の結果、先手は藤井竜王。",
+		Comment: "振り駒の結果、先手は甲野八段。",
 		Moves: []Move{
 			{Num: 1, Name: "２六歩", FromX: 2, FromY: 7, Comment: "飛車先を突いた。"},
 			{Num: 2, Name: "８四歩", FromX: 8, FromY: 3},
@@ -22,7 +22,7 @@ func TestDocumentStringComments(t *testing.T) {
 	want := strings.Join([]string{
 		"手合割：平手",
 		MoveColumnHeader,
-		"*振り駒の結果、先手は藤井竜王。",
+		"*振り駒の結果、先手は甲野八段。",
 		"1 ２六歩(27)",
 		"*飛車先を突いた。",
 		"2 ８四歩(83)",

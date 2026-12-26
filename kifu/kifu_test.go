@@ -71,11 +71,11 @@ func TestDocumentDefaultsToHirate(t *testing.T) {
 
 func TestDocumentHeaders(t *testing.T) {
 	d := Document{
-		Event:     "第37期竜王戦七番勝負第２局",
-		Place:     "福井県あわら市",
-		StartedAt: time.Date(2024, 10, 19, 9, 0, 0, 0, time.UTC),
-		Black:     "藤井聡太竜王",
-		White:     "佐々木勇気八段",
+		Event:     "第99期架空戦七番勝負第２局",
+		Place:     "架空県架空市",
+		StartedAt: time.Date(2031, 10, 19, 9, 0, 0, 0, time.UTC),
+		Black:     "乙川二郎名人",
+		White:     "甲野一郎八段",
 		Moves: []Move{
 			{Num: 1, Name: "７六歩", FromX: 7, FromY: 7},
 			{Num: 2, Name: "８四歩", FromX: 8, FromY: 3},
@@ -84,12 +84,12 @@ func TestDocumentHeaders(t *testing.T) {
 	got := d.String()
 
 	for _, want := range []string{
-		"開始日時：2024/10/19 09:00:00\n",
-		"棋戦：第37期竜王戦七番勝負第２局\n",
-		"場所：福井県あわら市\n",
+		"開始日時：2031/10/19 09:00:00\n",
+		"棋戦：第99期架空戦七番勝負第２局\n",
+		"場所：架空県架空市\n",
 		"手合割：平手\n",
-		"先手：藤井聡太竜王\n",
-		"後手：佐々木勇気八段\n",
+		"先手：乙川二郎名人\n",
+		"後手：甲野一郎八段\n",
 		MoveColumnHeader + "\n",
 		"1 ７六歩(77)\n",
 		"2 ８四歩(83)\n",
