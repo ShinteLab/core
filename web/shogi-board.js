@@ -55,6 +55,12 @@ const N = 9;
 const BOARD = CELL * N;
 const FONT_SIZE = 44;
 
+// 成駒に描く字。**フォントのリガチャ("+P" → と)には任せず、字を直接描く。**
+// ⚠️ **"+P" をそのまま <text> に入れないこと。** macOS の WebKit で成駒だけ字の左へずれた
+// (長さに消えた "+" の幅を足して数え、text-anchor: middle の中心が動くと見ている)。
+// 駒フォントは成駒の漢字からも同じグリフを引けるので、絵は変わらない(左馬の ss02 も効く)。
+const PROMOTED = { P: "と", L: "杏", N: "圭", S: "全", B: "馬", R: "龍" };
+
 // 駒フォントの実体は font.js の ensureShogiFont() が文書側に登録する。
 // ここに @font-face を書いてもシャドウ DOM 内では効かない(font.js の注記を参照)。
 const STYLE = `
@@ -248,7 +254,8 @@ export class ShogiBoardElement extends HTMLElement {
         // 字の選択は駒ごとに当てる(先後で分けるため。上の _featureSettings を参照)
         const ff = isGote ? feats.white : feats.black;
         if (ff) attrs.style = `font-feature-settings: ${ff}`;
-        svg.appendChild(svgEl("text", attrs, tok));
+        const face = tok[0] === "+" ? PROMOTED[tok[1].toUpperCase()] ?? tok : tok;
+        svg.appendChild(svgEl("text", attrs, face));
       }
     }
 
